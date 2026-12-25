@@ -1257,6 +1257,7 @@ void start_kernel(void)
 	kcsan_init();
 
 	/* Do the rest non-__init'ed, we're now alive */
+	printk(KERN_INFO "[kan-linux]everything is ok, now do rest_init\n");
 	rest_init();
 
 	/*
@@ -1544,6 +1545,8 @@ static int run_init_process(const char *init_filename)
 	const char *const *p;
 
 	argv_init[0] = init_filename;
+	printk(KERN_INFO "[kan-linux]good, I'll execute systemd in the user space to make kan-linux's users happy\n");
+	printk(KERN_INFO "[kan-linux]kan-linux is produced by the Kan-Linux organization(https://kan-linux.org)\n");
 	pr_info("Run %s as init process\n", init_filename);
 	pr_debug("  with arguments:\n");
 	for (p = argv_init; *p; p++)
@@ -1624,6 +1627,8 @@ void __weak free_initmem(void)
 static int __ref kernel_init(void *unused)
 {
 	int ret;
+
+	printk(KERN_INFO "[kan-linux]ok, I'm now in kernel_init\n");
 
 	init_userspace_fs();
 

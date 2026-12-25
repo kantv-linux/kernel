@@ -176,4 +176,6 @@ void main(void)
 
 	/* Do the last things and invoke protected mode */
 	go_to_protected_mode();
+
+	puts("[kan-linux]welcome to x86-64 protected mode\n");
 }
